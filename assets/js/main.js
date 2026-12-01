@@ -9,45 +9,25 @@
     });
   }
 
-  // Product range filter chips (products page)
-  var chipRow = document.querySelector('[data-filter-row]');
-  if (chipRow) {
-    var chips = chipRow.querySelectorAll('.chip');
-    var ranges = document.querySelectorAll('[data-range]');
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        chips.forEach(function (c) { c.classList.remove('active'); });
-        chip.classList.add('active');
-        var target = chip.getAttribute('data-target');
-        ranges.forEach(function (r) {
-          r.style.display = (target === 'all' || r.getAttribute('data-range') === target) ? '' : 'none';
-        });
-      });
-    });
-  }
-
-  // Blog category chips (visual toggle only)
-  var blogChips = document.querySelectorAll('[data-blog-filter] .chip');
-  if (blogChips.length) {
+  // Blog category filter chips: filters the article grid by data-cat.
+  var blogFilterRow = document.querySelector('[data-blog-filter]');
+  if (blogFilterRow) {
+    var blogChips = blogFilterRow.querySelectorAll('.chip');
+    var articleCards = document.querySelectorAll('.article-grid .article-card');
+    var emptyMsg = document.querySelector('[data-blog-empty]');
     blogChips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         blogChips.forEach(function (c) { c.classList.remove('active'); });
         chip.classList.add('active');
+        var cat = chip.getAttribute('data-cat');
+        var visible = 0;
+        articleCards.forEach(function (card) {
+          var match = (cat === 'all' || card.getAttribute('data-cat') === cat);
+          card.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        if (emptyMsg) emptyMsg.hidden = visible !== 0;
       });
     });
   }
-})();
-
-/* Cookie consent (essential-only notice) */
-(function () {
-  try {
-    var bar = document.getElementById('cookieBar');
-    if (!bar) return;
-    if (!localStorage.getItem('tc_cookie_ok')) { bar.hidden = false; }
-    var ok = document.getElementById('cookieOk');
-    if (ok) ok.addEventListener('click', function () {
-      try { localStorage.setItem('tc_cookie_ok', '1'); } catch (e) {}
-      bar.hidden = true;
-    });
-  } catch (e) {}
 })();
