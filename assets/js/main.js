@@ -30,4 +30,22 @@
       });
     });
   }
+
+  // Review modal (home page): opens on button click, closes on the close
+  // button, clicking the overlay, or Escape.
+  var reviewModal = document.getElementById('reviewModal');
+  if (reviewModal) {
+    var openReview = document.getElementById('openReviewModal');
+    var closeReview = document.getElementById('closeReviewModal');
+    var openModal = function () { reviewModal.hidden = false; };
+    var closeModal = function () { reviewModal.hidden = true; };
+    if (openReview) openReview.addEventListener('click', openModal);
+    if (closeReview) closeReview.addEventListener('click', closeModal);
+    reviewModal.addEventListener('click', function (e) {
+      if (e.target === reviewModal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !reviewModal.hidden) closeModal();
+    });
+  }
 })();
