@@ -491,6 +491,15 @@ a.prod-card:hover .arrow-link { text-decoration: underline; }
 .cat-jump a:hover { background: var(--red); color: #fff; border-color: var(--red); }
 
 .cat-section { scroll-margin-top: 90px; }
+.prod-section { margin-top: 2.6rem; scroll-margin-top: 90px; }
+.prod-section:first-of-type { margin-top: 1.6rem; }
+.prod-section-title {
+  font-family: var(--serif); font-size: 1.3rem; color: var(--ink);
+  margin-bottom: 1.1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+}
+.prod-section .muted { color: var(--muted); font-style: italic; }
+.prod-section-title .muted { font-family: var(--sans); font-size: .82rem; font-weight: 600; color: var(--red); font-style: normal; white-space: nowrap; }
 
 /* ==========================================================================
    INFO PAGES — Raw Material & Process topic blocks
