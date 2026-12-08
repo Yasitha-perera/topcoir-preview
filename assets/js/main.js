@@ -48,4 +48,38 @@
       if (e.key === 'Escape' && !reviewModal.hidden) closeModal();
     });
   }
+
+  // Product image zoom (solution pages): clicking a [data-zoom] link opens its
+  // image full-screen; closes on the button, clicking anywhere, or Escape.
+  var zoomLinks = document.querySelectorAll('[data-zoom]');
+  if (zoomLinks.length) {
+    var overlay = document.createElement('div');
+    overlay.className = 'zoom-overlay';
+    overlay.hidden = true;
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.innerHTML = '<button type="button" class="zoom-close" aria-label="Close">&times;</button><img alt="">';
+    document.body.appendChild(overlay);
+    var zoomImg = overlay.querySelector('img');
+    var closeZoom = function () {
+      overlay.hidden = true;
+      zoomImg.removeAttribute('src');
+      document.body.style.overflow = '';
+    };
+    zoomLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        var img = link.querySelector('img');
+        zoomImg.src = link.getAttribute('href');
+        zoomImg.alt = img ? img.alt : '';
+        overlay.hidden = false;
+        overlay.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    overlay.addEventListener('click', closeZoom);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !overlay.hidden) closeZoom();
+    });
+  }
 })();

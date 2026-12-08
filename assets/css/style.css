@@ -63,11 +63,11 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
 .eyebrow {
   display: inline-flex; align-items: center; gap: .55rem;
   font-family: var(--sans);
-  font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  font-size: .88rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
   color: var(--red);
 }
 .eyebrow::before {
-  content: ""; width: 26px; height: 2px; background: var(--red); border-radius: 2px;
+  content: ""; width: 30px; height: 2px; background: var(--red); border-radius: 2px;
 }
 .eyebrow.on-dark { color: #cfe6d3; }
 .eyebrow.on-dark::before { background: #7fbf8f; }
@@ -224,6 +224,7 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
 
 /* Product cards */
 .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.prod-grid.two { grid-template-columns: repeat(2, 1fr); }
 .prod-card { background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
 .prod-card .thumb { aspect-ratio: 16/9; }
 .prod-card .thumb.thumb-blank { background: var(--paper); border-bottom: 1px solid var(--line-soft); }
@@ -320,6 +321,8 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
 .contact-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 34px; align-items: start; }
 .form-card { background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: 2.4rem; box-shadow: var(--shadow-sm); }
 .form-card h2 { font-size: 1.7rem; margin-bottom: 1.6rem; }
+.visit-card { max-width: 820px; margin-inline: auto; }
+.sec-head.center .eyebrow { justify-content: center; }
 .field { margin-bottom: 1.15rem; }
 .field label { display: block; font-size: .84rem; font-weight: 600; color: var(--ink); margin-bottom: .45rem; }
 .field input, .field select, .field textarea {
@@ -384,7 +387,7 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
   }
   .nav-toggle { display: block; }
   .section { padding-block: 60px; }
-  .cards-3, .cards-2, .prod-grid, .article-grid, .circular, .feat-cards, .spec-cards, .field-row, .footer-top { grid-template-columns: 1fr; }
+  .cards-3, .cards-2, .prod-grid, .prod-grid.two, .article-grid, .circular, .feat-cards, .spec-cards, .field-row, .footer-top { grid-template-columns: 1fr; }
   .stats-band .wrap { grid-template-columns: 1fr 1fr; }
   .band, .band-sand, .newsletter { padding: 2rem 1.6rem; }
   .form-card { padding: 1.6rem; }
@@ -524,3 +527,79 @@ a.prod-card:hover .arrow-link { text-decoration: underline; }
 }
 .subtopic-card h4 { font-size: 1.05rem; margin-bottom: .5rem; }
 .subtopic-card p { font-size: .92rem; color: var(--muted); margin: 0; }
+
+/* ==========================================================================
+   SOLUTION PAGES — growing-media section pages (Cocowide-style layout)
+   ========================================================================== */
+.solution-hero {
+  position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 300px; padding-block: 64px;
+  background: var(--green) center/cover no-repeat;
+  color: #fff;
+}
+.solution-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,55,31,.55), rgba(22,55,31,.72)); }
+.solution-hero .wrap { position: relative; }
+.solution-hero h1 { color: #fff; font-size: clamp(2.2rem, 4.6vw, 3.4rem); margin-top: .9rem; }
+.crumbs { font-size: .88rem; color: rgba(255,255,255,.8); }
+.crumbs a { color: rgba(255,255,255,.85); }
+.crumbs a:hover { color: #fff; text-decoration: underline; }
+.crumbs span { margin-inline: .35rem; }
+.crumbs [aria-current] { color: #fff; font-weight: 600; margin: 0; }
+.solution-intro { font-size: 1.08rem; line-height: 1.75; max-width: 75ch; }
+
+/* One numbered product "sheet": a darker beige panel holding the number +
+   title, then the full product image floating on it. The product images have
+   the same cream background as the page, so the panel and the image's shadow
+   are what keep its edge visible. */
+.sheet { padding: 1.6rem 2rem 2rem; background: var(--cream-2); border-radius: var(--radius-lg); scroll-margin-top: 90px; }
+.sheet + .sheet { margin-top: 2.5rem; }
+.sheet-head { display: flex; align-items: flex-start; gap: 1rem; padding: 0 0 1.2rem; }
+.sheet-num {
+  flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px;
+  background: var(--red); color: #fff; font-weight: 700; font-size: .95rem;
+}
+.sheet-head h2 { font-size: 1.45rem; margin: .1rem 0 .25rem; }
+.sheet-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+.sheet-img { position: relative; display: block; cursor: zoom-in; }
+.sheet-img img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 14px 40px rgba(28,27,25,.14); }
+.sheet-zoom {
+  position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center;
+  width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--red); color: #fff;
+  font-size: 1.35rem; box-shadow: var(--shadow-md); transition: transform .2s ease;
+}
+.sheet-img:hover .sheet-zoom { transform: scale(1.08); }
+
+/* "Our Solutions" grid: 2 cards on the first row, 3 on the second. */
+.solution-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4rem; }
+.solution-card { grid-column: span 2; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.solution-card:nth-child(-n+2) { grid-column: span 3; }
+.solution-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.solution-card.is-current { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+.solution-img { aspect-ratio: 16/9; background: var(--coir-a) center/cover no-repeat; }
+.solution-body { padding: 1.15rem 1.4rem 1.3rem; }
+.solution-body h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+.solution-body .arrow-link { color: var(--red); }
+@media (max-width: 760px) {
+  .solution-grid { grid-template-columns: 1fr; }
+  .solution-card, .solution-card:nth-child(-n+2) { grid-column: auto; }
+  .sheet { padding: 1rem .75rem .75rem; border-radius: var(--radius); }
+  .sheet + .sheet { margin-top: 1.8rem; }
+  .sheet-head { padding: 0 .25rem .9rem; }
+  .sheet-img img { border-radius: 10px; }
+  .sheet-zoom { right: .6rem; bottom: .6rem; }
+  .solution-hero { min-height: 220px; }
+}
+
+/* Image zoom overlay (opened from .sheet-img links). */
+/* Spec sheets are tall, so the image is shown at readable width and the
+   overlay scrolls, instead of shrinking the whole sheet to fit the screen. */
+.zoom-overlay {
+  position: fixed; inset: 0; z-index: 1000; overflow-y: auto; overscroll-behavior: contain;
+  padding: 4rem 1.5rem 2rem; background: rgba(16,24,18,.9); cursor: zoom-out;
+}
+.zoom-overlay[hidden] { display: none; }
+.zoom-overlay img { display: block; width: 100%; max-width: 1400px; height: auto; margin-inline: auto; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.zoom-close {
+  position: fixed; top: 1rem; right: 1.2rem; width: 2.8rem; height: 2.8rem; border: 0; border-radius: 50%;
+  background: #fff; color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
