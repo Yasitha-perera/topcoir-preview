@@ -9,6 +9,17 @@
     });
   }
 
+  // Sticky header: after 20px of scrolling, add .scrolled (solid background,
+  // shadow, slightly shorter bar and smaller logo).
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   // Blog category filter chips: filters the article grid by data-cat.
   var blogFilterRow = document.querySelector('[data-blog-filter]');
   if (blogFilterRow) {
@@ -71,7 +82,8 @@
         e.preventDefault();
         var img = link.querySelector('img');
         zoomImg.src = link.getAttribute('href');
-        zoomImg.alt = img ? img.alt : '';
+        // No <img> inside (e.g. the brochure button): use the link's aria-label.
+        zoomImg.alt = img ? img.alt : (link.getAttribute('aria-label') || '');
         overlay.hidden = false;
         overlay.scrollTop = 0;
         document.body.style.overflow = 'hidden';
