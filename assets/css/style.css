@@ -441,7 +441,10 @@ a.cx:hover { color: var(--red); }
 .footer-col h4 { color: #fff; font-family: var(--serif); font-size: 1.15rem; margin-bottom: 1rem; }
 .footer-col a, .footer-col p { display: block; font-size: .92rem; color: #b6d0bc; padding: .3rem 0; }
 .footer-col a:hover { color: #fff; }
-.footer-badge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.08); border-radius: var(--radius-pill); padding: .45rem .95rem; font-size: .82rem; margin-top: .6rem; color: #d5ead9; }
+.footer-top { grid-template-columns: 1.3fr .8fr 1.4fr 1.1fr; }
+.footer-office .fo-tag { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fd3ad; margin-bottom: .4rem; }
+.footer-office .fo-person { color: #fff; font-weight: 600; padding-top: .6rem; }
+.footer-badge {display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.08); border-radius: var(--radius-pill); padding: .45rem .95rem; font-size: .82rem; margin-top: .6rem; color: #d5ead9; }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); }
 .footer-bottom small { color: #8fae96; font-size: .82rem; }
 .footer-bottom .strap { color: #8fae96; font-size: .82rem; letter-spacing: .04em; }
@@ -539,6 +542,11 @@ a.prod-card:hover .arrow-link { text-decoration: underline; }
 @keyframes tst-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .tst-track { animation: none; } }
 @media (max-width: 760px) { .tst-track .tst { width: 300px; } }
+/* Client reviews are long: wider cards, smaller text, name pinned to the bottom. */
+.tst-track .tst { width: 480px; display: flex; flex-direction: column; }
+.tst-track .tst p { font-size: 1rem; line-height: 1.6; flex: 1; }
+.tst-track .tst .who { padding-top: .9rem; border-top: 1px solid var(--line-soft); }
+@media (max-width: 760px) { .tst-track .tst { width: 310px; } .tst-track .tst p { font-size: .95rem; } }
 
 /* ==========================================================================
    NAV DROPDOWNS  (Products / Raw Material / Process sub-menus)
