@@ -102,6 +102,11 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
 .btn-light { background: var(--paper); color: var(--ink); }
 .btn-light:hover { background: #fff; }
 .btn-lg { padding: 1rem 1.7rem; font-size: 1rem; }
+/* Red outline button; fills red when its card (or itself) is hovered. */
+.btn-outline-red { background: transparent; color: var(--red); border: 1.5px solid var(--red); padding: .65rem 1.3rem; font-size: .92rem; }
+.btn-outline-red:hover, a.prod-card:hover .btn-outline-red { background: var(--red); color: #fff; }
+.btn-outline-red .arw { transition: transform .2s ease; }
+a.prod-card:hover .btn-outline-red .arw { transform: translateX(3px); }
 .btn-black { background: #111; color: #fff; }
 .btn-black:hover { background: #333; color: #fff; }
 
