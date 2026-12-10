@@ -376,6 +376,45 @@ a.cx:hover { color: var(--red); }
 .info-card .person { display: block; margin-top: .7rem; font-size: .95rem; font-weight: 600; color: var(--ink); }
 .info-card .person span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .1rem; }
 .info-card address + .person { margin-top: .9rem; }
+
+/* ---- Contact page: office cards beside the form ------------------------ */
+.contact-grid { align-items: stretch; }
+/* Form card matches the info column: the message box grows to fill the space. */
+.contact-grid > .form-card { display: flex; flex-direction: column; }
+.contact-grid > .form-card form { flex: 1; display: flex; flex-direction: column; }
+.contact-grid > .form-card .field:has(textarea) { flex: 1; display: flex; flex-direction: column; }
+.contact-grid > .form-card textarea { flex: 1; min-height: 140px; }
+.contact-grid > .form-card form > .btn { align-self: flex-start; }
+.contact-info { display: flex; flex-direction: column; gap: 18px; }
+.office-card {
+  background: var(--paper); border: 1px solid var(--line-soft); border-top: 3px solid var(--red);
+  border-radius: var(--radius); padding: 1.6rem 1.8rem; box-shadow: var(--shadow-sm);
+}
+.office-tag {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--green); background: #e6efe8; border-radius: var(--radius-pill); padding: .3rem .75rem; margin-bottom: .8rem;
+}
+.office-card h3 { font-size: 1.3rem; margin-bottom: 1.1rem; }
+.office-person { display: flex; align-items: center; gap: .85rem; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line-soft); font-weight: 600; color: var(--ink); }
+.office-person small { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.office-person .initials {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--green); color: #fff; font-weight: 700; font-size: .9rem; letter-spacing: .04em;
+}
+.office-lines { display: grid; gap: .7rem; }
+.office-lines li { display: flex; align-items: flex-start; gap: .75rem; font-size: .93rem; color: var(--card-text); }
+.office-lines address { font-style: normal; line-height: 1.6; }
+.office-lines a { font-weight: 600; color: var(--ink); padding-top: .2rem; }
+.office-lines a:hover { color: var(--red); }
+.office-lines .ico { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--cream-2); display: grid; place-items: center; }
+.office-lines .ico svg { width: 15px; height: 15px; fill: var(--red); }
+.visit-cta {
+  flex: 1; min-height: 150px; display: flex; flex-direction: column; justify-content: center; gap: .6rem;
+  border-radius: var(--radius); padding: 1.6rem 1.8rem; color: #fff; text-decoration: none;
+}
+.visit-cta strong { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; line-height: 1.25; color: #fff; }
+.visit-cta .arrow-link { color: #fff; }
+.visit-cta:hover .arrow-link { text-decoration: underline; }
 .map-card { position: relative; border-radius: var(--radius); overflow: hidden; min-height: 210px; }
 .map-card .pin { position: absolute; top: 16px; left: 16px; background: var(--paper); border-radius: var(--radius-pill); padding: .4rem .9rem; font-size: .8rem; font-weight: 600; }
 
