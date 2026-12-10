@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100" preserveAspectRatio="xMidYMid slice">
+  <!-- "Coming soon" placeholder for products without a photo yet.
+       Keep the text inside the middle (x 200-1400, y 260-840) so it survives
+       16:9, 16:10 and 5:4 crops. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b5e40"/>
+      <stop offset="1" stop-color="#16371f"/>
+    </linearGradient>
+    <pattern id="fibre" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <rect width="14" height="14" fill="none"/>
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#ffffff" stroke-opacity=".045" stroke-width="3"/>
+    </pattern>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1100" fill="url(#bg)"/>
+  <rect width="1600" height="1100" fill="url(#fibre)"/>
+  <ellipse cx="800" cy="550" rx="620" ry="380" fill="url(#glow)"/>
+
+  <!-- coconut rings, top right -->
+  <g fill="none" stroke="#cfe6d3" stroke-opacity=".14">
+    <circle cx="1440" cy="170" r="150" stroke-width="2"/>
+    <circle cx="1440" cy="170" r="215" stroke-width="2"/>
+    <circle cx="1440" cy="170" r="290" stroke-width="1.5" stroke-dasharray="4 12"/>
+  </g>
+  <g fill="#cfe6d3" fill-opacity=".16">
+    <circle cx="1400" cy="140" r="10"/><circle cx="1470" cy="150" r="10"/><circle cx="1435" cy="205" r="10"/>
+  </g>
+
+  <!-- palm fronds, bottom left -->
+  <g fill="none" stroke="#9fd3ad" stroke-opacity=".18" stroke-width="3" stroke-linecap="round">
+    <path d="M-40 1120 Q 180 860 470 820"/>
+    <path d="M60 1000 l40 -70 M130 950 l45 -75 M205 905 l48 -72 M285 868 l48 -66 M365 842 l44 -56"/>
+    <path d="M60 1000 l-55 -30 M130 950 l-60 -38 M205 905 l-62 -42 M285 868 l-58 -45 M365 842 l-50 -44"/>
+    <path d="M-60 980 Q 120 760 330 690"/>
+    <path d="M40 880 l32 -62 M110 820 l38 -64 M185 770 l40 -60 M260 728 l36 -52"/>
+  </g>
+
+  <!-- loose coir fibres, bottom right -->
+  <g fill="none" stroke="#d9a66b" stroke-opacity=".28" stroke-width="2.2" stroke-linecap="round">
+    <path d="M1180 990 C 1260 930, 1330 1010, 1420 950 S 1560 960, 1620 900"/>
+    <path d="M1150 1030 C 1250 980, 1340 1050, 1450 990 S 1580 1010, 1640 960"/>
+    <path d="M1240 1070 C 1320 1020, 1400 1080, 1500 1030"/>
+  </g>
+
+  <!-- leaf mark -->
+  <g transform="translate(800 335)">
+    <circle r="54" fill="none" stroke="#cfe6d3" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M-20 22 C -24 -8, 0 -30, 26 -28 C 28 2, 6 24, -20 22 Z" fill="#9fd3ad"/>
+    <path d="M-20 22 C -6 6, 6 -6, 18 -18" fill="none" stroke="#1f4d33" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- text -->
+  <text x="800" y="448" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="600" letter-spacing="9" fill="#b6d3bd">TOPCOIR  ·  OTHER PRODUCTS</text>
+  <text x="800" y="610" text-anchor="middle" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="150" fill="#ffffff">Coming Soon</text>
+  <rect x="740" y="652" width="120" height="5" rx="2.5" fill="#e1261c"/>
+  <text x="800" y="738" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="44" fill="#cfe6d3">Products are on their way</text>
+</svg>

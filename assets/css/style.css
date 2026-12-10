@@ -372,6 +372,10 @@ h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); font-weight: 500;
 .info-card h3 { font-size: 1.25rem; margin-bottom: .6rem; }
 .info-card address { font-style: normal; color: var(--body); font-size: .92rem; line-height: 1.7; }
 .info-card .cx { font-weight: 700; color: var(--ink); margin-top: .5rem; display: block; font-size: .92rem; }
+a.cx:hover { color: var(--red); }
+.info-card .person { display: block; margin-top: .7rem; font-size: .95rem; font-weight: 600; color: var(--ink); }
+.info-card .person span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .1rem; }
+.info-card address + .person { margin-top: .9rem; }
 .map-card { position: relative; border-radius: var(--radius); overflow: hidden; min-height: 210px; }
 .map-card .pin { position: absolute; top: 16px; left: 16px; background: var(--paper); border-radius: var(--radius-pill); padding: .4rem .9rem; font-size: .8rem; font-weight: 600; }
 
@@ -658,9 +662,20 @@ a.prod-card:hover .arrow-link { text-decoration: underline; }
 .thumb-split span { display: block; background: center/cover no-repeat; }
 
 /* ---- About page --------------------------------------------------------- */
-.about-intro { max-width: 820px; }
-.about-intro p { color: var(--card-text); margin-bottom: 1.2rem; }
-.about-intro p:last-child { margin-bottom: 0; }
+.about-intro { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: start; }
+.about-statement {
+  font-family: var(--serif); font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.45; color: var(--ink);
+  padding-left: 1.6rem; border-left: 3px solid var(--red);
+}
+.about-detail { background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 2rem 2.1rem; box-shadow: var(--shadow-sm); }
+.about-detail p { color: var(--card-text); font-size: 1rem; line-height: 1.75; margin-bottom: 1.4rem; }
+/* Brand values on the green band: cards become translucent panels */
+.values-band h2 { max-width: none; }
+.values-band .value-card { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); box-shadow: none; }
+.values-band .value-card h4 { color: #fff; }
+.values-band .value-card p { color: rgba(255,255,255,.9); }
+.values-band .value-card .ic { color: #9fd3ad; }
+@media (max-width: 980px) { .about-intro { grid-template-columns: 1fr; gap: 32px; } }
 .synergy-band { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.6rem; align-items: center; }
 .synergy-band h2 { max-width: 22ch; }
 .synergy-band p { margin-bottom: 1rem; }
